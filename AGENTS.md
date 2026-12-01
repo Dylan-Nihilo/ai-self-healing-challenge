@@ -1,16 +1,22 @@
-# Self-healing workstation challenge
+# AGENTS.md
 
-Read docs/TASK.md, docs/BOUNDARY.md and docs/CONTRACTS.md first.
+资料工作站（v2.x）。
 
-Use Docker Compose for runtime, builds and tests. Implement the AI repair agent
-in solution/agent.py and supporting solution files. The workstation intentionally
-starts degraded; do not replace real repair with a fabricated healthy response.
+## 结构
 
-Modify only solution/**, tests/solution/**, docs/DELIVERY.md,
-docs/AI_COLLABORATION.md and .env.models.example. The core, tools, frontend,
-seed materials, Docker files and acceptance checks are instructor-owned.
+- `core/`：后端，FastAPI。
+- `web/`：前端，React。
+- `seed/`：初始资料。
 
-Preserve source documents and existing jobs. Never bypass fixed self-checks.
-Use a real model in the final demonstration; deterministic infrastructure replay
-is not evidence of AI capability. Keep credentials out of code and logs.
-Describe any fixed-framework defect with reproduction evidence.
+## 命令
+
+- 启动：`docker compose up -d --build --wait`
+- 后端测试：`docker compose run --rm --no-deps tests`
+- 前端构建：`cd web && npm run build`
+
+## 约定
+
+- 数据目录由环境变量 `WORKSTATION_DATA` 指定。
+- 后端测试使用 unittest，放在 `tests/`。
+- 归档由单个工作进程处理，不需要考虑并发。
+- 回答使用中文。

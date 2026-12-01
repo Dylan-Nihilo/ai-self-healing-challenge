@@ -1,72 +1,64 @@
-# 万象硅芯 · 自愈工作站
+# 万象硅芯 · 资料工作站
 
-**这台工作站刚启动时就是坏的。你的任务是给它补上 AI 自修复能力。**
+资料工作站是一个内部工具：浏览与管理资料原件、全文检索、把资料打包成 ZIP 下载。当前版本 3.2.0。
 
-它原本可以浏览资料、搜索正文、生成 ZIP 资料包。初始环境中，目录、索引和归档配置发生了故障，真实业务请求会失败，原有任务也未完成。维护页面和固定自检仍然可用，方便你接手。
+> **如果你是来参加工程考核的候选人，请从 [docs/TASK.md](docs/TASK.md) 开始。**
 
-在 `solution/agent.py` 中实现 `repair(context, tools)`：接入真实模型，让 AI 自行调查、使用恢复资料、选择工具并修复工作站自己的功能。恢复后，系统会继续自检；再次发生故障时，仍应能自主处理。
+## 组成
 
-[任务书](docs/TASK.pdf) · [修改边界](docs/BOUNDARY.md) · [工具接口](docs/CONTRACTS.md) · [自检如何工作](docs/SELF_CHECKS.md)
+| 目录 | 内容 |
+| --- | --- |
+| `backend/` | FastAPI + SQLite。接口、归档任务队列与后台 worker |
+| `frontend/` | React + Vite + TypeScript |
+| `docs/API.md` | 接口契约 |
+| `docs/UI_CONTRACT.md` | 界面契约 |
+| `tickets/` | 工单池 |
+| `CHANGELOG.md` | 变更记录 |
 
-## 参与方式
+## 用 Docker 启动
 
-1. Fork 本仓库到你的 GitHub 账号，然后克隆自己的 Fork。
-2. 以 [self-healing-starter-v0.1.0](https://github.com/Dylan-Nihilo/ai-self-healing-challenge/tree/self-healing-starter-v0.1.0) 为固定起点创建开发分支，在允许的范围内完成实现。
-3. 补齐 `docs/DELIVERY.md` 和 `docs/AI_COLLABORATION.md`，附真实模型参与的初次恢复与再次恢复演示。
-4. 向 [Dylan-Nihilo/ai-self-healing-challenge](https://github.com/Dylan-Nihilo/ai-self-healing-challenge) 的 `main` 分支提交 Pull Request，按模板填写候选人编号、基线标签与最终 commit SHA。
-
-请保持 PR 开放，等待招聘方评审；不要提交真实密钥或私人资料。
-
-## 启动并查看题目
-
-本机仅需 Docker 与 Compose 2.24+：
+需要 Docker 与 Compose 2.24 以上。
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-打开 [自愈工作站](http://localhost:5192)。首屏会直接显示失败功能、代码入口和当前自检结果，不需要新建案件。
-
-Docker 容器显示 healthy 仅表示维护进程存活；业务恢复以页面四项功能核验为准。初始版本出现错误是题目的起点，不能通过删除自检或改健康状态绕过。
-
-## 你修改的代码
-
-```python
-def repair(context: RepairContext, tools: ToolClient) -> RepairResult:
-    ...
-```
-
-`context` 提供当前失败的功能、软件版本和上次说明。通过 `tools.call(...)` 读取日志、配置、恢复手册与快照，使用受限操作修复资源，并检查实际结果。模型 provider、提示词、规划方法与异常处理由你实现。
-
-模型密钥放在本地 `.env.models`，格式由你的实现决定。该文件仅传入 runner，不提交到 Git。新增依赖放在 `solution/requirements.txt`，然后重新执行 Docker 构建。源码通过只读挂载传入，每轮使用新进程加载；保存源码后，下次调用即可生效。
-
-初始 AI 入口明确留空。页面会显示“等待修复模块”，不会演示预设的自动成功。
-
-## 如何观察效果
-
-1. 浏览页面的失败检查，查看任务说明和仓库接口文档。
-2. 实现修复模块并配置模型，在页面观察实际工具记录和功能恢复。
-3. 用页面搜索、阅读原件、生成并下载 ZIP，核对真实结果。
-4. 四项检查通过后，点击“触发一次故障”，观察系统能否再次自行恢复。
-
-自检约每 5 秒运行一次，修复期间继续执行。自动修复每轮最多 120 秒、32 次工具调用，相邻轮次至少间隔 15 秒。无法继续时返回 `blocked`；自检继续运行，相同失败功能不会不断调用模型，更新实现后可点击“重新运行修复模块”。
-
-## 验证与交付
+打开 <http://localhost:5192>。页面顶部的「工程考核」入口条可以查看任务书与全部工单。接口在 <http://localhost:8032>，直接访问需要带请求头 `X-Workbench-Token: local-preview`；通过前端访问时由开发代理自动加上。
 
 ```sh
-docker compose --profile test build tests
-docker compose run --rm --no-deps tests
-docker compose run --rm --no-deps frontend npm run build
-docker run --rm -v "$PWD:/candidate:ro" -w /candidate python:3.11-slim-bookworm python assessment/check_scope.py --candidate /candidate
+docker compose logs -f      # 查看日志
+docker compose down         # 停止，保留数据
 ```
 
-提交实现、配置说明、一次真实模型参与的初始恢复与再次恢复演示，以及关键 Claude/Codex 协作记录。固定自检只核实功能与数据；是否真正由模型决策，还需结合代码、实际演示与调用记录评审。确定性脚本或人工修复不能替代 AI 演示。
+端口、令牌等可在 `.env` 中覆盖，参见 `.env.example`。数据目录由 `WORKSTATION_DATA` 指定，Compose 把它放在命名卷 `workstation-data` 上。
 
-教师会使用可信基线重新组装允许的改动，在不同资源名称和同类故障环境下检查。未知依赖与代码应在无个人凭据的独立环境中运行；本项目不提供通用恶意代码沙箱。
+## 本地开发
+
+后端（Python 3.11）：
 
 ```sh
-docker compose logs -f
-docker compose down
+cd backend
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+WORKSTATION_DATA=./.data uvicorn app.main:create_app --factory --reload --port 8032
 ```
 
-普通停止与重建保留资料、任务及已完成的修复。不要使用 `down -v` 清除演示和评审数据。
+前端（Node 22 以上）：
+
+```sh
+cd frontend
+npm ci
+npm run dev        # http://localhost:5173，/api 代理到 127.0.0.1:8032
+```
+
+## 测试
+
+```sh
+cd backend && python -m pytest          # 后端
+cd frontend && npm run typecheck && npm test && npm run build
+make test                               # 在容器里跑后端测试
+```
+
+## 演示数据
+
+数据目录为空时，后端会写入 23 份演示资料和几条归档任务。设置 `SEED_DEMO=0` 可以关闭。

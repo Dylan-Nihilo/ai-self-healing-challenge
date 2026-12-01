@@ -1,7 +1,7 @@
 .env*
 !.env.example
-!.env.models.example
 **/__pycache__/
+**/.pytest_cache/
 **/node_modules/
 **/dist/
 **/.venv/

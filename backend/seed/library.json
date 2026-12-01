@@ -1,0 +1,142 @@
+{
+  "documents": [
+    {
+      "id": "seed-01",
+      "title": "资料工作站使用指南",
+      "file": "使用指南.md",
+      "days_ago": 62
+    },
+    {
+      "id": "seed-02",
+      "title": "归档与保存约定",
+      "file": "归档约定.md",
+      "days_ago": 60
+    },
+    {
+      "id": "seed-03",
+      "title": "本期项目交付记录",
+      "file": "交付记录.md",
+      "days_ago": 58
+    },
+    {
+      "id": "seed-04",
+      "title": "值班手册",
+      "file": "值班手册.md",
+      "days_ago": 55
+    },
+    {
+      "id": "seed-05",
+      "title": "发布流程",
+      "file": "发布流程.md",
+      "days_ago": 52
+    },
+    {
+      "id": "seed-06",
+      "title": "接口变更记录",
+      "file": "接口变更记录.md",
+      "days_ago": 50
+    },
+    {
+      "id": "seed-07",
+      "title": "新人入职清单",
+      "file": "新人入职清单.md",
+      "days_ago": 47
+    },
+    {
+      "id": "seed-08",
+      "title": "数据备份策略",
+      "file": "数据备份策略.md",
+      "days_ago": 44
+    },
+    {
+      "id": "seed-09",
+      "title": "检索使用技巧",
+      "file": "检索使用技巧.md",
+      "days_ago": 41
+    },
+    {
+      "id": "seed-10",
+      "title": "周报 2026-W40",
+      "file": "周报-2026-W40.md",
+      "days_ago": 38
+    },
+    {
+      "id": "seed-11",
+      "title": "周报 2026-W41",
+      "file": "周报-2026-W41.md",
+      "days_ago": 35
+    },
+    {
+      "id": "seed-12",
+      "title": "周报 2026-W42",
+      "file": "周报-2026-W42.md",
+      "days_ago": 32
+    },
+    {
+      "id": "seed-13",
+      "title": "周报 2026-W43",
+      "file": "周报-2026-W43.md",
+      "days_ago": 29
+    },
+    {
+      "id": "seed-14",
+      "title": "周报 2026-W44",
+      "file": "周报-2026-W44.md",
+      "days_ago": 26
+    },
+    {
+      "id": "seed-15",
+      "title": "周报 2026-W45",
+      "file": "周报-2026-W45.md",
+      "days_ago": 23
+    },
+    {
+      "id": "seed-16",
+      "title": "会议纪要：架构评审",
+      "file": "会议纪要-架构评审.md",
+      "days_ago": 20
+    },
+    {
+      "id": "seed-17",
+      "title": "会议纪要：季度复盘",
+      "file": "会议纪要-季度复盘.md",
+      "days_ago": 17
+    },
+    {
+      "id": "seed-18",
+      "title": "安全基线",
+      "file": "安全基线.md",
+      "days_ago": 14
+    },
+    {
+      "id": "seed-19",
+      "title": "性能测试报告",
+      "file": "性能测试报告.md",
+      "days_ago": 11
+    },
+    {
+      "id": "seed-20",
+      "title": "故障复盘：9 月 15 日归档失败",
+      "file": "故障复盘-0915.md",
+      "days_ago": 8
+    },
+    {
+      "id": "seed-21",
+      "title": "存储容量规划",
+      "file": "存储容量规划.md",
+      "days_ago": 5
+    },
+    {
+      "id": "seed-22",
+      "title": "命名规范",
+      "file": "命名规范.md",
+      "days_ago": 3
+    },
+    {
+      "id": "seed-23",
+      "title": "常见问题",
+      "file": "常见问题.md",
+      "days_ago": 1
+    }
+  ]
+}
